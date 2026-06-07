@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ريم للشحن الإلكتروني</title>
+  <meta name="description" content="متجر ريم للشحن الإلكتروني - اشتراكات رقمية، برامج، ألعاب وخدمات حسب الطلب عبر واتساب." />
+  <style>
+    :root{
+      --bg:#061735;
+      --bg2:#081f4f;
+      --card:#0b2a62cc;
+      --line:#35e7ff;
+      --line2:#9a56ff;
+      --text:#ffffff;
+      --muted:#b9d7ff;
+      --green:#18c95f;
+      --gold:#ffd36b;
+      --danger:#ff5370;
+      --shadow:0 0 22px rgba(53,231,255,.35), 0 0 40px rgba(154,86,255,.15);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Tahoma, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 5%, rgba(44,215,255,.28), transparent 26%),
+        radial-gradient(circle at 85% 25%, rgba(154,86,255,.22), transparent 28%),
+        linear-gradient(135deg, #04102a 0%, var(--bg) 45%, #06122d 100%);
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        radial-gradient(circle, rgba(73,224,255,.75) 1px, transparent 1.4px),
+        linear-gradient(90deg, transparent 96%, rgba(53,231,255,.08) 100%);
+      background-size:34px 34px, 100px 100px;
+      opacity:.22;
+      mask-image: radial-gradient(circle at 0% 30%, black, transparent 45%),
+                  radial-gradient(circle at 100% 25%, black, transparent 45%);
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1180px, 92%); margin:auto}
+
+    header{
+      position:sticky;
+      top:0;
+      z-index:20;
+      backdrop-filter: blur(14px);
+      background:rgba(5,17,45,.78);
+      border-bottom:1px solid rgba(53,231,255,.22);
+    }
+
+    .nav{
+      height:74px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      letter-spacing:.2px;
+    }
+
+    .logo{
+      width:48px;height:48px;
+      display:grid;place-items:center;
+      border-radius:16px;
+      background:linear-gradient(135deg, rgba(53,231,255,.28), rgba(154,86,255,.38));
+      border:1px solid rgba(53,231,255,.6);
+      box-shadow:var(--shadow);
+      font-size:23px;
+    }
+
+    .brand span:last-child{font-size:21px}
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .nav-links a, .small-btn{
+      padding:10px 14px;
+      border-radius:999px;
+      color:var(--muted);
+      border:1px solid transparent;
+      transition:.2s;
+      cursor:pointer;
+      background:transparent;
+      font-weight:700;
+    }
+    .nav-links a:hover, .small-btn:hover{
+      color:#fff;
+      border-color:rgba(53,231,255,.45);
+      box-shadow:0 0 16px rgba(53,231,255,.2);
+    }
+
+    .hero{
+      padding:48px 0 26px;
+      position:relative;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .hero-card{
+      padding:34px;
+      border-radius:34px;
+      background:
+        linear-gradient(135deg, rgba(13,45,101,.82), rgba(7,25,62,.88));
+      border:1px solid rgba(53,231,255,.45);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      inset:-90px auto auto -70px;
+      width:230px;height:230px;
+      border-radius:50%;
+      background:rgba(53,231,255,.2);
+      filter:blur(20px);
+    }
+
+    .badge{
+      width:max-content;
+      max-width:100%;
+      padding:9px 15px;
+      border:1px solid rgba(53,231,255,.5);
+      color:#9ef4ff;
+      border-radius:999px;
+      background:rgba(4,18,45,.42);
+      font-weight:800;
+      margin-bottom:15px;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(34px, 5vw, 62px);
+      line-height:1.1;
+      text-shadow:0 0 18px rgba(53,231,255,.28);
+    }
+    .subtitle{
+      margin:16px 0 0;
+      color:#8feaff;
+      font-size:clamp(18px, 2vw, 27px);
+      font-weight:800;
+    }
+    .desc{
+      margin:18px 0 0;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:17px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:25px;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      border-radius:16px;
+      padding:14px 19px;
+      font-weight:900;
+      font-size:16px;
+      transition:.2s;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+    }
+    .btn-primary{
+      color:#fff;
+      background:linear-gradient(135deg, #12c85d, #0da348);
+      box-shadow:0 0 20px rgba(18,200,93,.35);
+    }
+    .btn-secondary{
+      color:#fff;
+      background:linear-gradient(135deg, rgba(53,231,255,.22), rgba(154,86,255,.25));
+      border:1px solid rgba(53,231,255,.45);
+    }
+    .btn:hover{transform:translateY(-2px); filter:brightness(1.08)}
+
+    .phone-panel{
+      padding:20px;
+      border-radius:32px;
+      border:1px solid rgba(154,86,255,.5);
+      background:rgba(6,25,61,.64);
+      box-shadow:var(--shadow);
+      text-align:center;
+      position:relative;
+      min-height:365px;
+      display:grid;
+      place-items:center;
+      overflow:hidden;
+    }
+    .phone-panel::before{
+      content:"";
+      position:absolute;
+      width:310px;height:310px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(53,231,255,.25), transparent 68%);
+      animation:pulse 4s infinite ease-in-out;
+    }
+    @keyframes pulse{50%{transform:scale(1.14);opacity:.65}}
+
+    .phone-mock{
+      width:min(260px, 85%);
+      height:330px;
+      border-radius:36px;
+      border:2px solid rgba(53,231,255,.55);
+      background:
+        linear-gradient(180deg, rgba(25,97,151,.8), rgba(11,32,82,.95));
+      box-shadow:inset 0 0 18px rgba(255,255,255,.08), 0 0 25px rgba(53,231,255,.25);
+      padding:22px;
+      position:relative;
+      z-index:1;
+    }
+    .phone-mock .screen{
+      height:100%;
+      border-radius:26px;
+      background:linear-gradient(135deg, rgba(23,217,111,.24), rgba(53,231,255,.18), rgba(154,86,255,.22));
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:16px;
+      padding:20px;
+    }
+    .whatsapp-big{
+      width:75px;height:75px;
+      border-radius:24px;
+      display:grid;place-items:center;
+      background:var(--green);
+      font-size:42px;
+      box-shadow:0 0 22px rgba(24,201,95,.45);
+    }
+    .phone-number{font-size:29px;font-weight:900;direction:ltr}
+
+    .section-title{
+      margin:52px auto 25px;
+      text-align:center;
+    }
+    .section-title h2{
+      margin:0 auto;
+      width:max-content;
+      max-width:100%;
+      padding:9px 28px;
+      border-radius:22px;
+      background:rgba(13,36,86,.78);
+      border:1px solid rgba(53,231,255,.56);
+      box-shadow:var(--shadow);
+      font-size:30px;
+    }
+    .section-title p{
+      color:var(--muted);
+      margin:13px 0 0;
+      line-height:1.8;
+    }
+
+    .category-tabs{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:24px;
+    }
+
+    .tab{
+      padding:12px 17px;
+      border-radius:999px;
+      border:1px solid rgba(53,231,255,.4);
+      background:rgba(7,28,70,.78);
+      color:#d9f7ff;
+      cursor:pointer;
+      font-weight:900;
+      transition:.2s;
+    }
+    .tab.active, .tab:hover{
+      background:linear-gradient(135deg, rgba(53,231,255,.32), rgba(154,86,255,.36));
+      box-shadow:0 0 18px rgba(53,231,255,.25);
+      transform:translateY(-1px);
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:17px;
+    }
+
+    .product{
+      border-radius:24px;
+      padding:18px;
+      background:linear-gradient(180deg, rgba(12,42,96,.86), rgba(7,24,60,.86));
+      border:1px solid rgba(53,231,255,.34);
+      box-shadow:0 0 18px rgba(53,231,255,.08);
+      position:relative;
+      overflow:hidden;
+      transition:.22s;
+    }
+    .product:hover{
+      transform:translateY(-5px);
+      border-color:rgba(53,231,255,.72);
+      box-shadow:var(--shadow);
+    }
+    .product::after{
+      content:"";
+      position:absolute;
+      inset:auto -35px -45px auto;
+      width:110px;height:110px;
+      border-radius:50%;
+      background:rgba(154,86,255,.2);
+      filter:blur(8px);
+    }
+
+    .icon-box{
+      width:72px;height:72px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, rgba(53,231,255,.28), rgba(154,86,255,.35));
+      border:1px solid rgba(53,231,255,.48);
+      font-size:36px;
+      margin-bottom:14px;
+      box-shadow:0 0 18px rgba(53,231,255,.18);
+    }
+    .product h3{
+      margin:0 0 8px;
+      font-size:19px;
+    }
+    .product p{
+      color:var(--muted);
+      margin:0 0 14px;
+      line-height:1.7;
+      min-height:52px;
+    }
+    .price{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom:14px;
+      font-weight:900;
+    }
+    .price span:first-child{color:var(--gold)}
+    .status{
+      font-size:12px;
+      padding:6px 9px;
+      border-radius:999px;
+      background:rgba(24,201,95,.14);
+      color:#78ffae;
+      border:1px solid rgba(24,201,95,.35);
+    }
+    .order-btn{
+      width:100%;
+      padding:12px 10px;
+      border:0;
+      border-radius:15px;
+      background:linear-gradient(135deg, rgba(53,231,255,.95), rgba(154,86,255,.95));
+      color:#fff;
+      font-weight:900;
+      cursor:pointer;
+      position:relative;
+      z-index:1;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+      margin-top:20px;
+    }
+    .feature{
+      text-align:center;
+      padding:22px 16px;
+      border-radius:28px;
+      background:linear-gradient(180deg, rgba(51,205,239,.22), rgba(154,86,255,.2));
+      border:1px solid rgba(53,231,255,.44);
+      box-shadow:0 0 18px rgba(53,231,255,.1);
+    }
+    .feature .ficon{font-size:40px;margin-bottom:10px}
+    .feature h3{margin:0 0 8px;font-size:21px}
+    .feature p{margin:0;color:var(--muted);line-height:1.7}
+
+    .custom-request{
+      margin-top:32px;
+      padding:28px;
+      border-radius:30px;
+      background:linear-gradient(135deg, rgba(12,42,96,.84), rgba(48,18,90,.62));
+      border:1px solid rgba(154,86,255,.5);
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:20px;
+      align-items:center;
+    }
+    .custom-request h2{margin:0 0 8px}
+    .custom-request p{margin:0;color:var(--muted);line-height:1.8}
+
+    .contact{
+      margin:55px 0 35px;
+      text-align:center;
+      padding:34px;
+      border-radius:34px;
+      background:rgba(5,20,51,.72);
+      border:1px solid rgba(53,231,255,.34);
+      box-shadow:var(--shadow);
+    }
+    .contact h2{font-size:31px;margin:0 0 12px}
+    .contact p{color:var(--muted);margin:0 0 20px}
+    .whatsapp-link{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      direction:ltr;
+      font-size:34px;
+      font-weight:900;
+      padding:14px 30px;
+      border-radius:22px;
+      background:linear-gradient(135deg, #1fd466, #0fa347);
+      border:2px solid rgba(255,255,255,.35);
+      box-shadow:0 0 24px rgba(31,212,102,.35);
+    }
+
+    footer{
+      border-top:1px solid rgba(53,231,255,.2);
+      color:#a7c9f6;
+      padding:22px 0;
+      text-align:center;
+      background:rgba(3,13,34,.56);
+      line-height:1.8;
+    }
+
+    .float-whatsapp{
+      position:fixed;
+      bottom:20px;
+      left:20px;
+      z-index:30;
+      width:62px;height:62px;
+      border-radius:22px;
+      background:#18c95f;
+      display:grid;
+      place-items:center;
+      font-size:34px;
+      box-shadow:0 0 24px rgba(24,201,95,.55);
+      border:2px solid rgba(255,255,255,.28);
+    }
+
+    .toast{
+      position:fixed;
+      bottom:96px;
+      left:20px;
+      z-index:50;
+      background:rgba(8,28,70,.95);
+      border:1px solid rgba(53,231,255,.5);
+      border-radius:18px;
+      padding:13px 16px;
+      box-shadow:var(--shadow);
+      transform:translateX(-130%);
+      transition:.25s;
+      max-width:310px;
+    }
+    .toast.show{transform:translateX(0)}
+
+    @media(max-width:990px){
+      .hero-grid{grid-template-columns:1fr}
+      .products{grid-template-columns:repeat(3,1fr)}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .custom-request{grid-template-columns:1fr}
+      .nav{height:auto;padding:14px 0;align-items:flex-start}
+      .nav-links{justify-content:flex-end}
+    }
+    @media(max-width:720px){
+      .brand span:last-child{font-size:17px}
+      .nav{flex-direction:column}
+      .nav-links a{padding:8px 10px;font-size:13px}
+      .hero-card{padding:24px}
+      .products{grid-template-columns:repeat(2,1fr)}
+      .product p{min-height:auto}
+      .features{grid-template-columns:1fr}
+      .whatsapp-link{font-size:25px;padding:12px 18px}
+      .phone-number{font-size:24px}
+    }
+    @media(max-width:480px){
+      .products{grid-template-columns:1fr}
+      .section-title h2{font-size:24px}
+      .float-whatsapp{width:56px;height:56px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="logo">⚡</span>
+        <span>ريم للشحن الإلكتروني</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#products">المنتجات</a>
+        <a href="#features">مميزاتنا</a>
+        <a href="#contact">واتساب</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="badge">متجر رقمي سريع وآمن</div>
+          <h1>ريم للشحن الإلكتروني</h1>
+          <p class="subtitle">شحنك الرقمي في مكان واحد</p>
+          <p class="desc">
+            اشتراكات رقمية، برمجيات، ألعاب إلكترونية وخدمات حسب الطلب.
+            اختر المنتج، اضغط طلب عبر واتساب، وسيتم التواصل معك لتأكيد السعر وطريقة الدفع.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/22237929637?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D9%86%20%D8%B1%D9%8A%D9%85%20%D9%84%D9%84%D8%B4%D8%AD%D9%86%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A" target="_blank">💬 اطلب الآن</a>
+            <a class="btn btn-secondary" href="#products">🛒 تصفح المتجر</a>
+          </div>
+        </div>
+
+        <div class="phone-panel">
+          <div class="phone-mock">
+            <div class="screen">
+              <div class="whatsapp-big">☘</div>
+              <strong>للطلب والاستفسار</strong>
+              <div class="phone-number">37929637</div>
+              <small style="color:#d8f7ff">دعم عبر واتساب</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="container">
+      <div class="section-title">
+        <h2>الأقسام</h2>
+        <p>تصميم المتجر مستوحى من الصورة: ألوان نيون، خلفية رقمية، أقسام واضحة، وزر طلب مباشر عبر واتساب.</p>
+      </div>
+
+      <div class="category-tabs">
+        <button class="tab active" data-filter="all">الكل</button>
+        <button class="tab" data-filter="subscriptions">الاشتراكات الرقمية</button>
+        <button class="tab" data-filter="software">البرمجيات والأدوات</button>
+        <button class="tab" data-filter="games">الألعاب الإلكترونية</button>
+        <button class="tab" data-filter="custom">خدمات حسب الطلب</button>
+      </div>
+
+      <div class="products" id="productGrid">
+        <article class="product" data-category="subscriptions" data-name="ChatGPT Plus" data-price="350 MRU">
+          <div class="icon-box">🤖</div>
+          <h3>ChatGPT Plus</h3>
+          <p>اشتراك ذكاء اصطناعي للعمل، الدراسة، التصميم والبرمجة.</p>
+          <div class="price"><span>350 MRU</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="subscriptions" data-name="Gemini" data-price="حسب الطلب">
+          <div class="icon-box">💎</div>
+          <h3>Gemini</h3>
+          <p>خدمة رقمية حسب الباقة المتوفرة والأسعار الحالية.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="subscriptions" data-name="Claude" data-price="حسب الطلب">
+          <div class="icon-box">🧠</div>
+          <h3>Claude</h3>
+          <p>اشتراكات ومساعدات رقمية حسب التوفر والمدة المطلوبة.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="subscriptions" data-name="Canva Pro" data-price="حسب الطلب">
+          <div class="icon-box">🎨</div>
+          <h3>Canva Pro</h3>
+          <p>للتصميم، الإعلانات، الصور، الفيديوهات والسوشيال ميديا.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="subscriptions" data-name="CapCut Pro" data-price="حسب الطلب">
+          <div class="icon-box">✂️</div>
+          <h3>CapCut Pro</h3>
+          <p>مونتاج الفيديوهات والقوالب والمؤثرات الاحترافية.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="subscriptions" data-name="Snapchat Plus" data-price="حسب الطلب">
+          <div class="icon-box">👻</div>
+          <h3>Snapchat Plus</h3>
+          <p>اشتراك سناب شات بلس حسب المدة المطلوبة.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="software" data-name="Windows والبرمجيات" data-price="حسب الطلب">
+          <div class="icon-box">🪟</div>
+          <h3>Windows والبرمجيات</h3>
+          <p>تفعيل وبرامج رقمية حسب الطلب والتوفر.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="software" data-name="Office والبرمجيات" data-price="حسب الطلب">
+          <div class="icon-box">📊</div>
+          <h3>Office والبرمجيات</h3>
+          <p>برامج مكتبية وخدمات إنتاجية للدراسة والعمل.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="games" data-name="PUBG Mobile" data-price="حسب الطلب">
+          <div class="icon-box">🎮</div>
+          <h3>PUBG Mobile</h3>
+          <p>شحن ألعاب إلكترونية حسب المبلغ أو الباقة المطلوبة.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="games" data-name="Garena Free Fire" data-price="حسب الطلب">
+          <div class="icon-box">🔥</div>
+          <h3>Garena Free Fire</h3>
+          <p>شحن فري فاير بطريقة سريعة بعد تأكيد الطلب.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="games" data-name="eFootball PES" data-price="حسب الطلب">
+          <div class="icon-box">⚽</div>
+          <h3>eFootball PES</h3>
+          <p>خدمات وشحن خاص بالألعاب الرياضية الإلكترونية.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">متوفر</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+
+        <article class="product" data-category="custom" data-name="خدمة حسب الطلب" data-price="حسب الطلب">
+          <div class="icon-box">📩</div>
+          <h3>خدمة حسب الطلب</h3>
+          <p>أرسل اسم التطبيق أو الخدمة وسنرد عليك بالسعر والتوفر.</p>
+          <div class="price"><span>حسب الطلب</span><span class="status">بالواتساب</span></div>
+          <button class="order-btn">طلب عبر واتساب</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <div class="section-title">
+        <h2>مميزاتنا</h2>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ficon">🚀</div>
+          <h3>خدمة سريعة</h3>
+          <p>تواصل مباشر وتأكيد الطلب عبر واتساب.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon">💵</div>
+          <h3>أسعار مناسبة</h3>
+          <p>أسعار واضحة حسب الخدمة والمدة المطلوبة.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon">🤝</div>
+          <h3>تعامل موثوق</h3>
+          <p>تأكيد الطلب قبل التنفيذ وتوضيح التفاصيل.</p>
+        </div>
+        <div class="feature">
+          <div class="ficon">📞</div>
+          <h3>دعم عبر واتساب</h3>
+          <p>للطلب، الاستفسار، والمتابعة بعد الشراء.</p>
+        </div>
+      </div>
+
+      <div class="custom-request">
+        <div>
+          <h2>لم تجد الخدمة التي تريدها؟</h2>
+          <p>اضغط على الزر وأرسل لنا اسم الخدمة أو التطبيق أو اللعبة، وسنخبرك بالتوفر والسعر.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/22237929637?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%AD%D8%B3%D8%A8%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8" target="_blank">اطلب خدمة خاصة</a>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="contact">
+        <h2>للطلب أو الاستفسار، تواصل معنا عبر واتساب</h2>
+        <p>اضغط على الرقم لإرسال رسالة مباشرة.</p>
+        <a class="whatsapp-link" href="https://wa.me/22237929637?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D8%B1%D9%8A%D9%85" target="_blank">☘ 37929637</a>
+      </div>
+    </section>
+  </main>
+
+  <a class="float-whatsapp" href="https://wa.me/22237929637?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9" target="_blank" aria-label="WhatsApp">☘</a>
+  <div class="toast" id="toast">تم تجهيز الطلب عبر واتساب</div>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> ريم للشحن الإلكتروني — شحنك الرقمي في مكان واحد.
+      <br>
+      ملاحظة: الأسعار والتوفر يتم تأكيدهما عبر واتساب قبل تنفيذ الطلب.
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "22237929637";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const tabs = document.querySelectorAll(".tab");
+    const products = document.querySelectorAll(".product");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const filter = tab.dataset.filter;
+        products.forEach(product => {
+          const show = filter === "all" || product.dataset.category === filter;
+          product.style.display = show ? "" : "none";
+        });
+      });
+    });
+
+    function buildWhatsAppUrl(name, price){
+      const message =
+        `مرحبا، أريد طلب هذه الخدمة من ريم للشحن الإلكتروني:\n\n` +
+        `الخدمة: ${name}\n` +
+        `السعر/المدة: ${price}\n\n` +
+        `الرجاء تأكيد التوفر وطريقة الدفع.`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    const toast = document.getElementById("toast");
+
+    document.querySelectorAll(".order-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".product");
+        const name = card.dataset.name;
+        const price = card.dataset.price;
+        toast.textContent = `جاري فتح واتساب لطلب: ${name}`;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+        window.open(buildWhatsAppUrl(name, price), "_blank");
+      });
+    });
+  </script>
+</body>
+</html>
